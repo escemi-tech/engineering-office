@@ -75,14 +75,7 @@ security checks remain enabled. Remove the matching exclusions from `Makefile`
 and `shared-ci.yml` once the bundled zizmor accepts APM. For this file, check
 formatting directly with the repository image's `prettier --check` command.
 
-Trivy temporarily ignores only `AVD-AWS-0089` in the two Ansible paths listed in
-[its exception file](.github/linters/trivy-ignore.yaml). Logging is configured and
-tested; the bundled adapter does not read it. Engineering-office maintainers must
-remove the logging exception once
-[Trivy #11624](https://github.com/aquasecurity/trivy/pull/11624) is merged, released
-and included in the shared linter. The logging exception expires automatically.
-
-The same file limits AWS Block Public Access checks `AVD-AWS-0086`,
+The Trivy exception file limits AWS Block Public Access checks `AVD-AWS-0086`,
 `AVD-AWS-0087`, `AVD-AWS-0091` and `AVD-AWS-0093` to the OVH state bootstrap and
 its matching fixture. OVH does not implement those APIs; private ACL verification
 and anonymous state/audit read denial remain required. Keep the Trivy

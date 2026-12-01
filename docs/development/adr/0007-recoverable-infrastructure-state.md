@@ -71,13 +71,13 @@ On 2026-11-12, the state workflow adopted the stable
 for both native OpenTofu and Ansible tests; hosted state-recovery qualification passed.
 
 On 2026-11-12, the owner approved a temporary exception while the upstream PR
-awaits merge. It suppresses only `AVD-AWS-0089` at the production role and unmanaged
-test-bucket paths, expires on 2026-12-12 and leaves every other finding blocking.
-The exception file's FIXME links the upstream PR; engineering-office maintainers
-must remove it and the custom Trivy configuration when the shared linter includes
-the released fix. Access logging and its runtime assertions remain mandatory.
-Final CI must pass with this explicitly bounded scanner exception; full scanner
-validation without the exception remains pending.
+awaited merge. It suppressed only `AVD-AWS-0089` at the production role and unmanaged
+test-bucket paths, was set to expire on 2026-12-12 and left every other finding
+blocking. [Trivy #11624](https://github.com/aquasecurity/trivy/pull/11624) has since
+been released and reached the shared linter, so the temporary `AVD-AWS-0089`
+suppression has been removed. The custom Trivy configuration is retained for the
+OVH-specific exceptions recorded below. Access logging and its runtime assertions
+remain mandatory. Final CI passes without the logging suppression.
 
 On 2026-11-12, review also identified a CI feedback problem: the preceding Hermes
 job took 42 minutes 26 seconds, with every scenario running sequentially. The
