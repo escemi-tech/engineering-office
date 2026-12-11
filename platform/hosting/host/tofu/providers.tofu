@@ -2,7 +2,7 @@ terraform {
   required_providers {
     openstack = {
       source  = "registry.opentofu.org/terraform-provider-openstack/openstack"
-      version = "3.4.0"
+      version = "3.5.1"
     }
   }
 }
